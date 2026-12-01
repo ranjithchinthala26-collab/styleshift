@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  outputFileTracingIncludes: {
-    '/api/**': ['./prisma/**'],
+  experimental: {
+    outputFileTracingIncludes: {
+      '/api/**': ['./prisma/**'],
+    },
   },
   images: {
     remotePatterns: [

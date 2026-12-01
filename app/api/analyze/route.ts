@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { analyzeWebsite } from "@/lib/analyzer";
-import { prisma } from "@/lib/prisma";
+import { prisma, ensureDbReady } from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureDbReady();
     const body = await req.json();
     const { url } = body;
 

@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, ensureDbReady } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
+    await ensureDbReady();
     const analyses = await prisma.websiteAnalysis.findMany({
       take: 20,
       orderBy: { createdAt: "desc" },

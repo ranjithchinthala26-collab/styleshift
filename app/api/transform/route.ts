@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateTransformation } from "@/lib/transformer";
 import { STYLE_PRESETS } from "@/lib/presets";
-import { prisma } from "@/lib/prisma";
+import { prisma, ensureDbReady } from "@/lib/prisma";
 import { AnalysisReport } from "@/lib/analyzer";
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureDbReady();
     const body = await req.json();
     const { analysisId, presetId, fallbackReport } = body;
 

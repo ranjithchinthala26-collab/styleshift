@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, ensureDbReady } from "@/lib/prisma";
 import { verifySessionToken } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
   try {
+    await ensureDbReady();
     const token = req.cookies.get("styleshift_token")?.value;
 
     if (!token) {
