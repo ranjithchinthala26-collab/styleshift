@@ -54,13 +54,6 @@ export default function Navbar() {
 
           {/* Action Buttons & Auth */}
           <div className="hidden md:flex items-center gap-4">
-            <Link
-              href="/docs"
-              className="hidden xl:block px-6 py-2.5 text-sm font-medium border border-white/20 rounded-2xl hover:border-white/40 transition-all text-white/80 hover:text-white"
-            >
-              Docs
-            </Link>
-
             {!loading && (
               <>
                 {user ? (

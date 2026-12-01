@@ -10,7 +10,7 @@ function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
 
   useEffect(() => {
     let start = 0;
-    const duration = 1500;
+    const duration = 1200;
     const stepTime = 20;
     const totalSteps = duration / stepTime;
     const increment = Math.ceil(value / totalSteps);
@@ -80,10 +80,25 @@ export default function ProductPage() {
     },
   ];
 
+  const impactGroups = [
+    { role: "Startup Founders", desc: "Ship category-defining interfaces in minutes without weeks of front-end rewrites." },
+    { role: "Developers", desc: "Export clean Tailwind tokens, CSS variables, and typed React shells ready for CI/CD." },
+    { role: "Designers", desc: "Explore rapid dark-mode, glassmorphic, and neon redesign variations from live URLs." },
+    { role: "Agencies", desc: "Pitch high-impact interactive redesign previews to prospective clients in seconds." },
+  ];
+
+  const architecturePipeline = [
+    { step: "01", label: "URL", detail: "Normalized HTTPS fetch" },
+    { step: "02", label: "DOM Parse", detail: "AST & style extraction" },
+    { step: "03", label: "Component AI", detail: "Pattern classification" },
+    { step: "04", label: "Style Forge", detail: "Token synthesis" },
+    { step: "05", label: "Output", detail: "Live preview & ZIP export" },
+  ];
+
   return (
     <div className="bg-[#020617] text-white min-h-screen overflow-x-hidden font-sans">
       {/* Hero Section */}
-      <section className="pt-48 pb-32 relative">
+      <section className="pt-40 pb-28 relative">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#22D3EE]/10 blur-[120px] rounded-full opacity-50 pointer-events-none" />
 
@@ -97,10 +112,10 @@ export default function ProductPage() {
               <Sparkles size={14} /> POWERED BY MULTIMODAL AI
             </div>
 
-            <h1 className="text-7xl md:text-9xl font-bold tracking-tighter leading-[0.9] mb-8">
+            <h1 className="text-6xl md:text-9xl font-bold tracking-tighter leading-[0.9] mb-8">
               The AI that
               <br />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#22D3EE] via-[#A78BFA] to-[#C084FC] animate-gradient-x">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#22D3EE] via-[#A78BFA] to-[#C084FC]">
                 reimagines
               </span>
               <br />
@@ -112,15 +127,18 @@ export default function ProductPage() {
             </p>
 
             <div className="flex flex-wrap gap-6">
-              <Link href="/preview-studio">
-                <button className="px-10 py-5 bg-[#22D3EE] text-black font-black rounded-2xl hover:shadow-[0_0_40px_rgba(34,211,238,0.4)] transition-all flex items-center gap-3 active:scale-95 cursor-pointer">
-                  Start Transforming <ArrowRight size={20} />
-                </button>
+              <Link
+                href="/preview-studio"
+                className="px-10 py-5 bg-[#22D3EE] text-black font-black rounded-2xl hover:shadow-[0_0_40px_rgba(34,211,238,0.4)] transition-all inline-flex items-center gap-3 active:scale-95"
+              >
+                <span>Start Transforming</span>
+                <ArrowRight size={20} />
               </Link>
-              <Link href="/preview-studio">
-                <button className="px-10 py-5 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl hover:bg-white/10 transition-all font-bold cursor-pointer text-white">
-                  View Demo
-                </button>
+              <Link
+                href="/preview-studio?url=https%3A%2F%2Flinear.app"
+                className="px-10 py-5 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl hover:bg-white/10 transition-all font-bold text-white inline-flex items-center gap-3"
+              >
+                <span>View Live Demo (linear.app)</span>
               </Link>
             </div>
           </motion.div>
@@ -128,9 +146,9 @@ export default function ProductPage() {
 
         {/* Floating animated preview mockup */}
         <motion.div
-          animate={{ y: [0, -40, 0], rotate: [0, 5, 0] }}
+          animate={{ y: [0, -30, 0], rotate: [0, 4, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-40 right-20 w-96 h-96 border border-[#22D3EE]/20 backdrop-blur-3xl bg-gradient-to-br from-white/10 to-transparent rounded-[3rem] hidden xl:flex items-center justify-center p-12 shadow-2xl"
+          className="absolute top-36 right-20 w-96 h-96 border border-[#22D3EE]/20 backdrop-blur-3xl bg-gradient-to-br from-white/10 to-transparent rounded-[3rem] hidden xl:flex items-center justify-center p-12 shadow-2xl pointer-events-none"
         >
           <div className="w-full h-full border border-white/10 rounded-2xl bg-black/40 p-6 flex flex-col gap-4">
             <div className="w-1/2 h-4 bg-[#22D3EE]/20 rounded-full" />
@@ -176,7 +194,7 @@ export default function ProductPage() {
       </section>
 
       {/* Feature Grid */}
-      <section className="py-32 border-b border-white/10 bg-[#0A0F1C]/50 relative">
+      <section className="py-28 border-b border-white/10 bg-[#0A0F1C]/50 relative">
         <div className="max-w-screen-2xl mx-auto px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feat, idx) => (
@@ -184,7 +202,8 @@ export default function ProductPage() {
                 key={feat.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: idx * 0.08 }}
                 className="bg-[#111827] border border-white/10 p-8 rounded-3xl flex flex-col justify-between hover:border-[#22D3EE]/40 transition-all group"
               >
                 <div>
@@ -207,6 +226,65 @@ export default function ProductPage() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Impact & Architecture */}
+      <section className="py-24 border-b border-white/10">
+        <div className="max-w-screen-2xl mx-auto px-8">
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-12">
+            Where StyleForge Makes an Impact
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+            {impactGroups.map((g) => (
+              <div
+                key={g.role}
+                className="bg-[#111827] border border-white/10 rounded-3xl p-8 hover:border-[#A78BFA]/40 transition-colors"
+              >
+                <h4 className="text-xl font-semibold text-white mb-3">{g.role}</h4>
+                <p className="text-sm text-white/60 leading-relaxed">{g.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-10">
+            Architecture
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {architecturePipeline.map((item) => (
+              <Link
+                key={item.step}
+                href="/how-ai-thinks"
+                className="bg-[#111827] border border-white/10 rounded-2xl p-6 hover:border-[#22D3EE]/50 transition-colors group"
+              >
+                <div className="text-xs font-mono text-[#22D3EE] mb-2">{item.step}</div>
+                <div className="text-lg font-semibold group-hover:text-white">{item.label}</div>
+                <div className="text-xs text-white/50 mt-1">{item.detail}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="py-24 text-center px-8">
+        <h2 className="text-4xl md:text-6xl font-semibold tracking-tight mb-8">
+          Start Transforming Websites with AI
+        </h2>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link
+            href="/preview-studio"
+            className="px-10 py-4 bg-white text-black font-bold rounded-2xl hover:bg-[#22D3EE] hover:text-white transition-all inline-flex items-center gap-2"
+          >
+            <span>Try Preview Studio</span>
+            <ArrowRight size={18} />
+          </Link>
+          <Link
+            href="/integrations"
+            className="px-10 py-4 border border-white/20 rounded-2xl hover:border-white/50 transition-all font-semibold text-white"
+          >
+            Explore Integrations
+          </Link>
         </div>
       </section>
     </div>

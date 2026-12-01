@@ -7,15 +7,15 @@ import { ArrowRight, Sparkles, Layers, ShieldCheck, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const SHOWCASE_ITEMS = [
-  { id: 1, title: "Shopify → Futuristic glassmorphic UI", category: "E-Commerce", color: "#22D3EE" },
-  { id: 2, title: "SaaS Dashboard → Violet Void", category: "Enterprise", color: "#A78BFA" },
-  { id: 3, title: "Linear → Deep space gradient layout", category: "DevTools", color: "#C084FC" },
-  { id: 4, title: "Portfolio → Electric Flux", category: "Creative", color: "#67E8F9" },
-  { id: 5, title: "Personal site → Holographic card system", category: "Personal", color: "#F472B6" },
-  { id: 6, title: "Blog → Circuit Realm", category: "Editorial", color: "#34D399" },
-  { id: 7, title: "Medium → Neural network inspired grid", category: "Publishing", color: "#FBBF24" },
-  { id: 8, title: "Analytics → Quantum Glow", category: "Data", color: "#818CF8" },
-  { id: 9, title: "Stripe → Interactive data nebula", category: "Fintech", color: "#EC4899" },
+  { id: 1, title: "Shopify → Futuristic glassmorphic UI", category: "E-Commerce", color: "#22D3EE", demoUrl: "https://shopify.com" },
+  { id: 2, title: "SaaS Dashboard → Violet Void", category: "Enterprise", color: "#A78BFA", demoUrl: "https://vercel.com" },
+  { id: 3, title: "Linear → Deep space gradient layout", category: "DevTools", color: "#C084FC", demoUrl: "https://linear.app" },
+  { id: 4, title: "Portfolio → Electric Flux", category: "Creative", color: "#67E8F9", demoUrl: "https://framer.com" },
+  { id: 5, title: "Personal site → Holographic card system", category: "Personal", color: "#F472B6", demoUrl: "https://longdogechallenge.com" },
+  { id: 6, title: "Blog → Circuit Realm", category: "Editorial", color: "#34D399", demoUrl: "https://substack.com" },
+  { id: 7, title: "Medium → Neural network inspired grid", category: "Publishing", color: "#FBBF24", demoUrl: "https://medium.com" },
+  { id: 8, title: "Analytics → Quantum Glow", category: "Data", color: "#818CF8", demoUrl: "https://plausible.io" },
+  { id: 9, title: "Stripe → Interactive data nebula", category: "Fintech", color: "#EC4899", demoUrl: "https://stripe.com" },
 ];
 
 export default function HomePage() {
@@ -151,27 +151,49 @@ export default function HomePage() {
                 key={item.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ delay: idx * 0.05 }}
-                className="bg-[#111827] border border-white/10 rounded-3xl p-8 hover:border-[#22D3EE]/40 transition-all group"
               >
-                <div className="flex justify-between items-center mb-6">
-                  <span
-                    className="text-xs font-mono px-3 py-1 rounded-full border"
-                    style={{ borderColor: `${item.color}40`, color: item.color }}
-                  >
-                    {item.category}
-                  </span>
-                  <div
-                    className="w-3 h-3 rounded-full group-hover:scale-125 transition-transform"
-                    style={{ backgroundColor: item.color }}
-                  />
-                </div>
-                <h3 className="text-xl font-semibold leading-snug group-hover:text-white transition-colors mb-4">
-                  {item.title}
-                </h3>
-                <div className="h-32 rounded-2xl bg-black/40 border border-white/5 flex items-center justify-center text-white/30 text-xs font-mono">
-                  Synthesized Spatial Layout
-                </div>
+                <Link
+                  href={`/preview-studio?url=${encodeURIComponent(item.demoUrl)}`}
+                  className="block bg-[#111827] border border-white/10 rounded-3xl p-8 hover:border-[#22D3EE]/50 transition-all group h-full"
+                >
+                  <div className="flex justify-between items-center mb-6">
+                    <span
+                      className="text-xs font-mono px-3 py-1 rounded-full border"
+                      style={{ borderColor: `${item.color}40`, color: item.color }}
+                    >
+                      {item.category}
+                    </span>
+                    <div
+                      className="w-3 h-3 rounded-full group-hover:scale-125 transition-transform"
+                      style={{ backgroundColor: item.color }}
+                    />
+                  </div>
+                  <h3 className="text-xl font-semibold leading-snug group-hover:text-white transition-colors mb-4">
+                    {item.title}
+                  </h3>
+                  <div className="h-32 rounded-2xl bg-black/50 border border-white/10 p-4 flex flex-col justify-between group-hover:border-[#22D3EE]/30 transition-colors">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-red-500/70" />
+                      <span className="w-2 h-2 rounded-full bg-amber-500/70" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500/70" />
+                      <span className="text-[10px] font-mono text-white/40 ml-2 truncate">
+                        {item.demoUrl.replace(/^https?:\/\//, "")}
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="h-2 rounded-full w-3/4 opacity-60" style={{ backgroundColor: item.color }} />
+                      <div className="h-2 rounded-full w-1/2 bg-white/15" />
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] font-mono" style={{ color: item.color }}>
+                      <span>Synthesized Spatial Layout</span>
+                      <span className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        Preview <ArrowRight size={12} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
               </motion.div>
             ))}
           </div>

@@ -120,6 +120,8 @@ function PreviewStudioContent() {
   );
   const [analysisId, setAnalysisId] = useState<string | null>(null);
   const [selectedStyleId, setSelectedStyleId] = useState<string | null>("cyber-neon");
+  const [pendingStyleId, setPendingStyleId] = useState<string | null>(null);
+  const [verifiedUrl, setVerifiedUrl] = useState<string | null>(null);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [transformationApplied, setTransformationApplied] = useState(true);
   const [transformedHtml, setTransformedHtml] = useState<string | null>(null);
@@ -147,6 +149,8 @@ function PreviewStudioContent() {
 
       setUrl(normalized);
       setActiveUrl(normalized);
+      setVerifiedUrl(null);
+      setPendingStyleId(null);
       setOriginalIframeLoaded(false);
       setForgedIframeLoaded(false);
       setIsAnalyzing(true);
@@ -225,13 +229,39 @@ function PreviewStudioContent() {
   }, [queryUrlParam, handleAnalyze]);
 
   const handleSelectStyle = (id: string) => {
-    setSelectedStyleId(id);
-    setForgedIframeLoaded(false);
-    setShowVerifyModal(true);
+    if (verifiedUrl === activeUrl) {
+      setSelectedStyleId(id);
+      setForgedIframeLoaded(false);
+      // Already verified for this domain; update transformation preview smoothly
+      fetch("/api/transform", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          analysisId,
+          presetId: id,
+          fallbackReport: report,
+        }),
+      })
+        .then((res) => res.json())
+        .then((transData) => {
+          if (transData?.success && transData?.transformation?.htmlPreview) {
+            setTransformedHtml(transData.transformation.htmlPreview);
+            setTransformedCss(transData.transformation.css || "");
+          }
+        })
+        .catch(() => {});
+    } else {
+      setPendingStyleId(id);
+      setShowVerifyModal(true);
+    }
   };
 
   const handleVerifyAndApply = async () => {
+    const styleToApply = pendingStyleId || selectedStyleId || "cyber-neon";
     setShowVerifyModal(false);
+    setSelectedStyleId(styleToApply);
+    setPendingStyleId(null);
+    setVerifiedUrl(activeUrl);
     setTransformationApplied(true);
     setForgedIframeLoaded(false);
 
@@ -253,7 +283,7 @@ function PreviewStudioContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           analysisId,
-          presetId: selectedStyleId || "cyber-neon",
+          presetId: styleToApply,
           fallbackReport: report,
         }),
       });
@@ -301,16 +331,6 @@ function PreviewStudioContent() {
     } finally {
       setIsDownloading(false);
     }
-  };
-
-  const resetAll = () => {
-    setUrl("");
-    setAnalysisComplete(false);
-    setReport(null);
-    setSelectedStyleId(null);
-    setTransformationApplied(false);
-    setShowSuccessModal(false);
-    setTransformedHtml(null);
   };
 
   const selectedPreset = STYLE_OPTIONS.find((s) => s.id === selectedStyleId);
@@ -820,7 +840,14 @@ function PreviewStudioContent() {
                       <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => setShowSuccessModal(true)}
+                        onClick={() => {
+                          if (verifiedUrl === activeUrl) {
+                            setShowSuccessModal(true);
+                          } else {
+                            setPendingStyleId(selectedStyleId || "cyber-neon");
+                            setShowVerifyModal(true);
+                          }
+                        }}
                         className="flex items-center gap-4 bg-white text-black px-14 py-6 rounded-3xl text-lg font-semibold shadow-2xl shadow-[#22D3EE]/30 hover:bg-[#22D3EE] hover:text-white transition-all cursor-pointer"
                       >
                         <Download className="w-6 h-6" />
@@ -938,7 +965,7 @@ function PreviewStudioContent() {
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
-                    onClick={resetAll}
+                    onClick={() => setShowSuccessModal(false)}
                     className="px-8 py-4 border border-white/30 rounded-2xl text-sm font-medium hover:bg-white/5 transition-all text-white/80 hover:text-white cursor-pointer"
                   >
                     BACK TO STUDIO

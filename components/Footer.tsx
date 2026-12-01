@@ -32,7 +32,7 @@ export default function Footer() {
             <h4 className="text-white text-sm font-semibold tracking-wider uppercase mb-4">Platform</h4>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/security" className="hover:text-[#22D3EE] transition-colors">Security & Compliance</Link></li>
-              <li><Link href="/docs" className="hover:text-[#22D3EE] transition-colors">API Reference</Link></li>
+              <li><Link href="/docs#api-reference" className="hover:text-[#22D3EE] transition-colors">API Reference</Link></li>
               <li><Link href="/docs#cli-commands" className="hover:text-[#22D3EE] transition-colors">CLI Commands</Link></li>
               <li><Link href="/docs#sdk" className="hover:text-[#22D3EE] transition-colors">SDK</Link></li>
             </ul>
@@ -53,8 +53,8 @@ export default function Footer() {
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-xs text-white/40 gap-4">
           <p>&copy; {new Date().getFullYear()} StyleForge / StyleShift. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/security" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/security" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/security#privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/security#terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <Link href="/security" className="hover:text-white transition-colors">Security</Link>
           </div>
         </div>

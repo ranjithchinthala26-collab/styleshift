@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Lock, Mail, User as UserIcon, ArrowRight, Loader2, Sparkles, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -24,6 +24,14 @@ export default function AuthModal() {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [suggestRegister, setSuggestRegister] = useState(false);
+
+  useEffect(() => {
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setSuggestRegister(false);
+    setPassword("");
+    setConfirmPassword("");
+  }, [isAuthModalOpen, authModalMode]);
 
   if (!isAuthModalOpen) return null;
 
