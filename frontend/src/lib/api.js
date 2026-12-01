@@ -20,7 +20,7 @@ export async function apiFetchJson(path, options = {}) {
     const error =
       data?.error ||
       (res.status === 404
-        ? "Backend API unavailable (HTTP 404). Ensure the Django backend is deployed on Render (styleshift-ranjith-api.onrender.com) or running locally on port 8000."
+        ? "Backend API unavailable (HTTP 404). Ensure the Django backend is deployed on Render (https://styleshift-backend.onrender.com) or running locally on port 8000."
         : `Backend request failed (HTTP ${res.status}).`);
     return { ok: false, status: res.status, data, error };
   }

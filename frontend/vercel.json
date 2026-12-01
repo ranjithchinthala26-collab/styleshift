@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://styleshift-ranjith-api.onrender.com/api/:path*"
+      "destination": "https://styleshift-backend.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/).*)",
