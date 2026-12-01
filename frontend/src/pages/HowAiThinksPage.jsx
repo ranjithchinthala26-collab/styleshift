@@ -40,7 +40,7 @@ const STEPS = [
 
 export default function HowAiThinksPage() {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
-  const [simUrl, setSimUrl] = useState("https://longdogechallenge.com/");
+  const [simUrl, setSimUrl] = useState("");
   const [isSimulating, setIsSimulating] = useState(false);
   const [completedStepIdx, setCompletedStepIdx] = useState(-1);
   const [traceResult, setTraceResult] = useState(null);

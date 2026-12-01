@@ -388,8 +388,11 @@ def transform_or_generate(request):
         rationale=pkg["preset"]["rationale"],
         tokens_json=json.dumps(pkg["tokens"]),
         css=pkg["css"],
-        preview_url=f"/api/proxy?url={report['url']}&preset={preset_id}",
+        generated_html=pkg["htmlPreview"],
+        preview_url="",
     )
+    style_record.preview_url = f"/api/site/{style_record.id}"
+    style_record.save(update_fields=["preview_url"])
 
     project_obj.status = "generated"
     project_obj.save(update_fields=["status"])
@@ -399,6 +402,8 @@ def transform_or_generate(request):
             "success": True,
             "id": str(generation.id),
             "styleId": str(style_record.id),
+            "improvedSiteUrl": f"/api/site/{style_record.id}",
+            "transformedRoute": f"/transformed/{style_record.id}",
             "projectId": str(project_obj.id),
             "mode": mode,
             "intent": intent,
@@ -407,6 +412,15 @@ def transform_or_generate(request):
             "transformation": pkg,
         }
     )
+
+
+@xframe_options_exempt
+def serve_transformed_site(request, style_id):
+    """Serves the generated improved UI/UX webpage directly at its own standalone URL."""
+    style_obj = Style.objects.filter(id=style_id).select_related("generation__analysis__project").first()
+    if not style_obj or not style_obj.generated_html:
+        return HttpResponse("Transformed website version not found.", status=404)
+    return HttpResponse(style_obj.generated_html, content_type="text/html; charset=utf-8")
 
 
 @csrf_exempt
@@ -693,6 +707,44 @@ def proxy_preview(request):
 
         base_tag = soup.new_tag("base", href=upstream.url, target="_blank")
         soup.head.insert(0, base_tag)
+
+        # Sandbox compatibility shim + anti-blank-screen SPA guard:
+        # Prevents React/Next hydration errors (history.replaceState / localStorage) from turning
+        # the preview iframe white, and reveals FOUC-hidden content.
+        shim_script = soup.new_tag("script")
+        shim_script.string = """
+        (function() {
+          try {
+            var noop = function() {};
+            if (window.history) {
+              try { window.history.pushState = noop; window.history.replaceState = noop; } catch(e) {}
+            }
+          } catch(e) {}
+        })();
+        """
+        soup.head.insert(1, shim_script)
+
+        # Strip SPA script bundles when heavy framework hydration crashes in opaque iframe
+        # and leave SSR HTML visible with forced opacity:1, OR render rich snapshot if body is empty.
+        body_text_len = len(soup.body.get_text(" ", strip=True)) if soup.body else 0
+        is_heavy_spa = bool(soup.find(id="__next") or soup.find(id="app") or "stripe" in normalized_url.lower() or "linear" in normalized_url.lower())
+
+        if is_heavy_spa and body_text_len > 150:
+            # Remove module/hydration scripts that throw cross-origin SecurityError and wipe SSR DOM white
+            for s in soup.find_all("script"):
+                src = s.get("src", "")
+                txt = s.string or ""
+                if src or "__next" in txt or "hydrate" in txt or "pushState" in txt:
+                    s.decompose()
+            unhide_css = soup.new_tag("style")
+            unhide_css.string = "html, body, main, section, header, div { opacity: 1 !important; visibility: visible !important; }"
+            soup.head.append(unhide_css)
+        elif body_text_len < 120:
+            # Empty CSR shell -> render extracted fallback snapshot so preview is never blank
+            return HttpResponse(
+                fallback_html("This website renders via client-side scripts. Showing reconstructed preview."),
+                content_type="text/html; charset=utf-8",
+            )
 
         if preset_id:
             override_css = build_proxy_override_css(

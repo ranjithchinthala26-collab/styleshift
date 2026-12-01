@@ -4,7 +4,7 @@ import { Globe, Server, EyeOff, ShieldCheck, ArrowRight, CheckCircle2 } from "lu
 import { Link } from "react-router-dom";
 
 export default function SecurityPage() {
-  const [domainInput, setDomainInput] = useState("longdogechallenge.com");
+  const [domainInput, setDomainInput] = useState("");
   const [checkResult, setCheckResult] = useState(null);
 
   const securityFeatures = [

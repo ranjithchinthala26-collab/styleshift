@@ -12,6 +12,7 @@ import ProductPage from "./pages/ProductPage";
 import SecurityPage from "./pages/SecurityPage";
 import IntegrationsPage from "./pages/IntegrationsPage";
 import DocsPage from "./pages/DocsPage";
+import TransformedSitePage from "./pages/TransformedSitePage";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/preview-studio" element={<PreviewStudioPage />} />
             <Route path="/prompt-studio" element={<PromptStudioPage />} />
+            <Route path="/transformed/:styleId" element={<TransformedSitePage />} />
             <Route path="/deployments" element={<DeploymentsPage />} />
             <Route path="/how-ai-thinks" element={<HowAiThinksPage />} />
             <Route path="/product" element={<ProductPage />} />

@@ -113,6 +113,12 @@ class StyleShiftBackendTests(TestCase):
         gen_data = gen.json()
         self.assertEqual(gen_data["intent"]["recommendedPreset"], "apple-minimal")
         self.assertEqual(Lock.objects.count(), 4)
+        self.assertIn("improvedSiteUrl", gen_data)
+
+        # Verify standalone improved URL serves complete redesigned HTML
+        site_res = self.client.get(gen_data["improvedSiteUrl"])
+        self.assertEqual(site_res.status_code, 200)
+        self.assertIn("Automatic UI/UX Upgrades Applied", site_res.content.decode("utf-8"))
 
         # Deploy version v1.0.0
         dep = self.client.post(

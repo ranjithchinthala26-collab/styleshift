@@ -138,6 +138,7 @@ class Style(models.Model):
     rationale = models.TextField(blank=True, default="")
     tokens_json = models.TextField(default="{}")
     css = models.TextField()
+    generated_html = models.TextField(default="")
     preview_url = models.CharField(max_length=1000, blank=True, default="")
 
     def __str__(self):

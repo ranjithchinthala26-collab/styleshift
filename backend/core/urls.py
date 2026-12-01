@@ -19,4 +19,5 @@ urlpatterns = [
     path("history", views.list_history_and_deployments, name="list_history"),
     path("export", views.export_zip, name="export_zip"),
     path("proxy", views.proxy_preview, name="proxy_preview"),
+    path("site/<uuid:style_id>", views.serve_transformed_site, name="serve_transformed_site"),
 ]
