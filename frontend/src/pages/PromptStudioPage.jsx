@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Wand2, Sparkles, Loader2, ArrowRight, Rocket, ExternalLink, Copy, Check } from "lucide-react";
 import LockControls from "../components/LockControls";
+import { apiFetchJson } from "../lib/api";
 
 const SAMPLE_PROMPTS = [
   "Cyberpunk neon glow with dark grids and keep brand logo",
@@ -23,6 +24,7 @@ export default function PromptStudioPage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState(null);
   const [deployBanner, setDeployBanner] = useState(null);
+  const [apiError, setApiError] = useState(null);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const handleGeneratePromptStyles = async (e) => {
@@ -30,6 +32,7 @@ export default function PromptStudioPage() {
     if (!prompt.trim() || !targetUrl.trim()) return;
     setIsGenerating(true);
     setDeployBanner(null);
+    setApiError(null);
 
     try {
       const normalized =
@@ -38,7 +41,7 @@ export default function PromptStudioPage() {
           : `https://${targetUrl.trim()}`;
       setTargetUrl(normalized);
 
-      const res = await fetch("/api/generate", {
+      const { ok, data, error } = await apiFetchJson("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -48,11 +51,14 @@ export default function PromptStudioPage() {
           locks,
         }),
       });
-      const data = await res.json();
-      if (data.success) {
+      if (ok && data?.success) {
         setResult(data);
         if (data.locks) setLocks(data.locks);
+      } else {
+        setApiError(error || data?.error || "Failed to generate styled preview.");
       }
+    } catch {
+      setApiError("Network error while reaching StyleShift backend API.");
     } finally {
       setIsGenerating(false);
     }
@@ -64,23 +70,29 @@ export default function PromptStudioPage() {
 
   const handleDeployPromptVersion = async () => {
     if (!result) return;
-    const res = await fetch("/api/deploy", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        projectId: result.projectId,
-        generationId: result.id,
-        url: targetUrl,
-        presetId: result.transformation?.preset?.id || "cyber-neon",
-        consent: true,
-        locks,
-      }),
-    });
-    const data = await res.json();
-    if (data.success && data.deployment) {
-      setDeployBanner(
-        `Deployed ${data.deployment.versionLabel} (${data.deployment.presetName}) from Prompt Studio!`
-      );
+    setApiError(null);
+    try {
+      const { ok, data, error } = await apiFetchJson("/api/deploy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectId: result.projectId,
+          generationId: result.id,
+          url: targetUrl,
+          presetId: result.transformation?.preset?.id || "cyber-neon",
+          consent: true,
+          locks,
+        }),
+      });
+      if (ok && data?.success && data.deployment) {
+        setDeployBanner(
+          `Deployed ${data.deployment.versionLabel} (${data.deployment.presetName}) from Prompt Studio!`
+        );
+      } else {
+        setApiError(error || data?.error || "Deployment failed.");
+      }
+    } catch {
+      setApiError("Network error while deploying version.");
     }
   };
 
@@ -168,6 +180,12 @@ export default function PromptStudioPage() {
             </button>
           </div>
         </form>
+
+        {apiError && (
+          <div className="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+            {apiError}
+          </div>
+        )}
 
         {result && (
           <div className="space-y-8">

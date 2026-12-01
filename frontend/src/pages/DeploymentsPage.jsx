@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { apiFetchJson } from "../lib/api";
 
 export default function DeploymentsPage() {
   const [deployments, setDeployments] = useState([]);
@@ -16,16 +17,21 @@ export default function DeploymentsPage() {
   const [loading, setLoading] = useState(true);
   const [rollingBackId, setRollingBackId] = useState(null);
   const [notice, setNotice] = useState(null);
+  const [apiError, setApiError] = useState(null);
 
   const loadData = async () => {
     setLoading(true);
+    setApiError(null);
     try {
-      const res = await fetch("/api/deployments");
-      const data = await res.json();
-      if (data.success) {
+      const { ok, data, error } = await apiFetchJson("/api/deployments");
+      if (ok && data?.success) {
         setDeployments(data.deployments || []);
         setHistory(data.history || []);
+      } else {
+        setApiError(error || "Unable to load deployment history from backend.");
       }
+    } catch {
+      setApiError("Network error while fetching deployment history.");
     } finally {
       setLoading(false);
     }
@@ -38,13 +44,17 @@ export default function DeploymentsPage() {
   const handleRollback = async (id) => {
     setRollingBackId(id);
     setNotice(null);
+    setApiError(null);
     try {
-      const res = await fetch(`/api/rollback/${id}`, { method: "POST" });
-      const data = await res.json();
-      if (data.success) {
+      const { ok, data, error } = await apiFetchJson(`/api/rollback/${id}`, { method: "POST" });
+      if (ok && data?.success) {
         setNotice(data.message);
         await loadData();
+      } else {
+        setApiError(error || "Rollback request failed.");
       }
+    } catch {
+      setApiError("Network error while rolling back deployment.");
     } finally {
       setRollingBackId(null);
     }
@@ -77,6 +87,12 @@ export default function DeploymentsPage() {
         {notice && (
           <div className="mb-8 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
             {notice}
+          </div>
+        )}
+
+        {apiError && (
+          <div className="mb-8 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+            {apiError}
           </div>
         )}
 

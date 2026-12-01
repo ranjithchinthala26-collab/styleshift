@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { apiFetchJson } from "../lib/api";
 
 const AuthContext = createContext(undefined);
 
@@ -10,9 +11,8 @@ export function AuthProvider({ children }) {
 
   const checkAuth = async () => {
     try {
-      const res = await fetch("/api/auth/me", { credentials: "include" });
-      const data = await res.json();
-      if (data.success && data.user) {
+      const { ok, data } = await apiFetchJson("/api/auth/me", { credentials: "include" });
+      if (ok && data?.success && data.user) {
         setUser(data.user);
       } else {
         setUser(null);
@@ -44,22 +44,21 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     try {
-      const res = await fetch("/api/auth/login", {
+      const { ok, data, error } = await apiFetchJson("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
-      if (data.success && data.user) {
+      if (ok && data?.success && data.user) {
         setUser(data.user);
         setTimeout(() => closeAuthModal(), 500);
         return { success: true };
       }
       return {
         success: false,
-        error: data.error || "Login failed",
-        notRegistered: Boolean(data.notRegistered),
+        error: data?.error || error || "Login failed",
+        notRegistered: Boolean(data?.notRegistered),
       };
     } catch {
       return { success: false, error: "Network error during login" };
@@ -68,19 +67,18 @@ export function AuthProvider({ children }) {
 
   const register = async (name, email, password) => {
     try {
-      const res = await fetch("/api/auth/register", {
+      const { ok, data, error } = await apiFetchJson("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ name, email, password }),
       });
-      const data = await res.json();
-      if (data.success && data.user) {
+      if (ok && data?.success && data.user) {
         setUser(data.user);
         setTimeout(() => closeAuthModal(), 500);
         return { success: true };
       }
-      return { success: false, error: data.error || "Registration failed" };
+      return { success: false, error: data?.error || error || "Registration failed" };
     } catch {
       return { success: false, error: "Network error during registration" };
     }

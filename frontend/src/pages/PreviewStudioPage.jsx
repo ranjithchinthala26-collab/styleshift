@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import LockControls from "../components/LockControls";
 import RealLogo from "../components/RealLogo";
+import { apiFetchJson } from "../lib/api";
 
 const DEFAULT_STYLES = [
   { id: "cyber-neon", name: "Cyber Neon", color: "#22D3EE", desc: "Vaporwave + electric glow", purposeMatch: 4.9, rationale: "High-contrast cybernetic theme tailored for interactive web platforms." },
@@ -64,6 +65,7 @@ export default function PreviewStudioPage() {
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [deployMessage, setDeployMessage] = useState(null);
+  const [apiError, setApiError] = useState(null);
   const [copiedNewUrl, setCopiedNewUrl] = useState(false);
 
   const [locks, setLocks] = useState({
@@ -91,7 +93,7 @@ export default function PreviewStudioPage() {
 
   const fetchTransformation = useCallback(async (aId, pId, presetId, lockState, rep) => {
     try {
-      const res = await fetch("/api/transform", {
+      const { ok, data, error } = await apiFetchJson("/api/transform", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -102,17 +104,18 @@ export default function PreviewStudioPage() {
           fallbackReport: rep,
         }),
       });
-      const data = await res.json();
-      if (data?.success) {
+      if (ok && data?.success) {
         if (data.id) setGenerationId(data.id);
         if (data.projectId && !pId) setProjectId(data.projectId);
         if (data.improvedSiteUrl) setImprovedSiteUrl(data.improvedSiteUrl);
         if (data.transformedRoute) setTransformedRoute(data.transformedRoute);
         if (data.rankedStyles) setRankedStyles(data.rankedStyles);
         if (data.transformation?.htmlPreview) setTransformedHtml(data.transformation.htmlPreview);
+      } else if (error) {
+        setApiError(error);
       }
     } catch {
-      // Fallback stays intact
+      setApiError("Network error while generating transformed UI/UX preview.");
     }
   }, []);
 
@@ -126,6 +129,7 @@ export default function PreviewStudioPage() {
       setVerifiedUrl(null);
       setPendingStyleId(null);
       setDeployMessage(null);
+      setApiError(null);
       setImprovedSiteUrl("");
       setOriginalLoaded(false);
       setForgedLoaded(false);
@@ -133,20 +137,22 @@ export default function PreviewStudioPage() {
       setAnalysisComplete(false);
       setProgress(15);
 
-      const apiPromise = fetch("/api/analyze", {
+      const apiPromise = apiFetchJson("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: normalized }),
-      })
-        .then((res) => res.json())
-        .catch(() => null);
+      }).catch(() => ({ ok: false, data: null, error: "Network error while analyzing website." }));
 
       for (const step of [35, 65, 88, 100]) {
         await new Promise((r) => setTimeout(r, 240));
         setProgress(step);
       }
 
-      const data = await apiPromise;
+      const apiRes = await apiPromise;
+      const data = apiRes?.ok ? apiRes.data : null;
+      if (!apiRes?.ok && apiRes?.error) {
+        setApiError(apiRes.error);
+      }
       const resolvedReport =
         data?.success && data?.report
           ? data.report
@@ -383,6 +389,12 @@ export default function PreviewStudioPage() {
                 <Wand2 size={12} /> Switch to Prompt Studio
               </Link>
             </div>
+
+            {apiError && (
+              <div className="mt-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs sm:text-sm text-left">
+                {apiError}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -443,7 +455,7 @@ export default function PreviewStudioPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText(fullNewUrlOrFallback(fullNewLiveUrl));
+                    navigator.clipboard.writeText(fullNewLiveUrl);
                     setCopiedNewUrl(true);
                     setTimeout(() => setCopiedNewUrl(false), 2000);
                   }}
