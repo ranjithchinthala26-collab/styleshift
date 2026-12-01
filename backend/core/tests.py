@@ -152,3 +152,8 @@ class StyleShiftBackendTests(TestCase):
         )
         self.assertEqual(zip_res.status_code, 200)
         self.assertEqual(zip_res["Content-Type"], "application/zip")
+
+        # Health check
+        health_res = self.client.get("/api/health")
+        self.assertEqual(health_res.status_code, 200)
+        self.assertEqual(health_res.json()["status"], "ok")

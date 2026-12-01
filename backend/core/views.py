@@ -31,6 +31,17 @@ COOKIE_NAME = "styleshift_token"
 TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7
 
 
+def health_check(request):
+    """Health check endpoint for Render and deployment monitors."""
+    return JsonResponse(
+        {
+            "status": "ok",
+            "service": "styleshift-django-backend",
+            "stack": "Python + Django + SQLite",
+        }
+    )
+
+
 def _sign_token(user: User) -> str:
     payload = {
         "userId": user.id,
