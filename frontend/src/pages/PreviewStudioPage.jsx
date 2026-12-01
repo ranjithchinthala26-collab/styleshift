@@ -377,7 +377,7 @@ export default function PreviewStudioPage() {
                 </button>
               ))}
               <Link
-                to={activeUrl ? `/prompt-studio?url=${encodeURIComponent(activeUrl)}` : "/prompt-studio"}
+                to={activeUrl ? `/style-forge?url=${encodeURIComponent(activeUrl)}` : "/style-forge"}
                 className="px-3 py-1 rounded-full bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-[#22D3EE] inline-flex items-center gap-1 hover:bg-[#22D3EE]/20"
               >
                 <Wand2 size={12} /> Switch to Prompt Studio

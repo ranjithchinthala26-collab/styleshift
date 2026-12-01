@@ -113,7 +113,7 @@ export default function HomePage() {
                 <span>Consent &amp; Version Rollback</span>
               </div>
               <Link
-                to="/prompt-studio"
+                to="/style-forge"
                 className="inline-flex items-center gap-1.5 text-[#22D3EE] hover:underline font-medium"
               >
                 <Wand2 className="w-4 h-4" />
@@ -222,7 +222,7 @@ export default function HomePage() {
               <ArrowRight size={20} />
             </Link>
             <Link
-              to="/prompt-studio"
+              to="/style-forge"
               className="inline-flex items-center gap-3 px-10 py-5 border border-white/20 text-white font-bold rounded-2xl text-lg hover:border-[#22D3EE] transition-all"
             >
               <Wand2 size={20} className="text-[#22D3EE]" />

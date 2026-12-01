@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -23,7 +23,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/preview-studio" element={<PreviewStudioPage />} />
-            <Route path="/prompt-studio" element={<PromptStudioPage />} />
+            <Route path="/style-forge" element={<PromptStudioPage />} />
+            <Route path="/prompt-studio" element={<Navigate to="/style-forge" replace />} />
             <Route path="/transformed/:styleId" element={<TransformedSitePage />} />
             <Route path="/deployments" element={<DeploymentsPage />} />
             <Route path="/how-ai-thinks" element={<HowAiThinksPage />} />

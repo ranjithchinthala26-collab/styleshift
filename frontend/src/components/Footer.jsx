@@ -22,7 +22,7 @@ export default function Footer() {
             <h4 className="text-white text-sm font-semibold tracking-wider uppercase mb-4">Product</h4>
             <ul className="space-y-2.5 text-sm">
               <li><Link to="/preview-studio" className="hover:text-[#22D3EE] transition-colors">Preview Studio</Link></li>
-              <li><Link to="/prompt-studio" className="hover:text-[#22D3EE] transition-colors">Prompt Studio</Link></li>
+              <li><Link to="/style-forge" className="hover:text-[#22D3EE] transition-colors">Prompt Studio</Link></li>
               <li><Link to="/deployments" className="hover:text-[#22D3EE] transition-colors">Versions &amp; Rollback</Link></li>
               <li><Link to="/how-ai-thinks" className="hover:text-[#22D3EE] transition-colors">How AI Thinks</Link></li>
             </ul>

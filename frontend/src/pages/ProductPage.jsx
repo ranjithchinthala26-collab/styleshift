@@ -97,7 +97,7 @@ export default function ProductPage() {
                 <ArrowRight size={20} />
               </Link>
               <Link
-                to="/prompt-studio"
+                to="/style-forge"
                 className="px-10 py-5 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all font-bold text-white"
               >
                 Open Prompt Studio

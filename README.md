@@ -20,7 +20,7 @@ Full-stack AI-driven website intelligence, dual-pathway UI aesthetic transformat
 
 ### `frontend/` — React.js, Vite, Tailwind CSS & Framer Motion
 - **Attached Website Preview Studio (`/preview-studio`)**: Live responsive iframe preview (`Desktop` / `Tablet` / `Mobile`), `RealLogo` fallback chain, AI Intelligence Report, 4 Parameter Locking toggles, 6 purpose-matched themes, live comparison, consent modal, SQLite deployment, and ZIP download.
-- **Prompt Studio (`/prompt-studio`)**: Natural language prompt input, structured `PromptInterpreter` breakdown, lock controls, live preview, and version deployment.
+- **Prompt Studio (`/style-forge`)**: Natural language prompt input, structured `PromptInterpreter` breakdown, lock controls, live preview, and version deployment.
 - **Versions & Rollback (`/deployments`)**: Version ledger (`v1.0.0`, `v1.1.0`, ...) persisted in SQLite with 1-click rollback.
 - **Core Pages**: `/` (Home), `/product`, `/how-ai-thinks` (live cognition trace), `/security`, `/integrations`, `/docs`, plus global Login/Register authentication modal.
 

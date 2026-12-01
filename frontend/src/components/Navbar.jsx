@@ -14,7 +14,7 @@ export default function Navbar() {
     { href: "/product", label: "Product" },
     { href: "/how-ai-thinks", label: "How AI Thinks" },
     { href: "/preview-studio", label: "Preview Studio" },
-    { href: "/prompt-studio", label: "Prompt Studio" },
+    { href: "/style-forge", label: "Prompt Studio" },
     { href: "/deployments", label: "Versions" },
     { href: "/security", label: "Security" },
     { href: "/integrations", label: "Integrations" },
