@@ -249,9 +249,9 @@ export default function PromptStudioPage() {
                   <div>
                     <span className="text-white/40 text-xs font-mono block">Extracted Mood &amp; Colors</span>
                     <div className="flex flex-wrap gap-1.5 mt-1">
-                      {[...(result.intent?.mood || []), ...(result.intent?.colors || [])].map((tag) => (
+                      {Array.from(new Set([...(result.intent?.mood || []), ...(result.intent?.colors || [])])).map((tag, idx) => (
                         <span
-                          key={tag}
+                          key={`${tag}-${idx}`}
                           className="px-2.5 py-0.5 rounded-full bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-xs text-[#22D3EE]"
                         >
                           {tag}
