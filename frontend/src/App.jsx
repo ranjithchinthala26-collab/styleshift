@@ -21,7 +21,8 @@ export default function App() {
         <Navbar />
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<PromptStudioPage />} />
+            <Route path="/home" element={<HomePage />} />
             <Route path="/preview-studio" element={<PreviewStudioPage />} />
             <Route path="/style-forge" element={<PromptStudioPage />} />
             <Route path="/prompt-studio" element={<Navigate to="/style-forge" replace />} />

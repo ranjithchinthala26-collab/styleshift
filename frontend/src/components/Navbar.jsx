@@ -11,10 +11,11 @@ export default function Navbar() {
   const { user, openLoginModal, openRegisterModal, logout, loading } = useAuth();
 
   const navLinks = [
+    { href: "/style-forge", label: "StyleForge" },
+    { href: "/preview-studio", label: "Preview Studio" },
+    { href: "/home", label: "Showcase" },
     { href: "/product", label: "Product" },
     { href: "/how-ai-thinks", label: "How AI Thinks" },
-    { href: "/preview-studio", label: "Preview Studio" },
-    { href: "/style-forge", label: "Prompt Studio" },
     { href: "/deployments", label: "Versions" },
     { href: "/security", label: "Security" },
     { href: "/integrations", label: "Integrations" },
@@ -32,9 +33,10 @@ export default function Navbar() {
             <span className="font-semibold text-2xl md:text-3xl tracking-[-2px] text-white">StyleForge</span>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-6 text-sm font-medium">
+          <div className="hidden xl:flex items-center gap-5 text-sm font-medium">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive =
+                pathname === link.href || (link.href === "/style-forge" && pathname === "/");
               return (
                 <Link
                   key={link.href}
@@ -145,18 +147,22 @@ export default function Navbar() {
 
         {mobileMenuOpen && (
           <div className="xl:hidden bg-[#020617]/98 border-b border-white/10 px-8 py-6 space-y-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block text-base font-medium ${
-                  pathname === link.href ? "text-[#22D3EE]" : "text-white/70"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive =
+                pathname === link.href || (link.href === "/style-forge" && pathname === "/");
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block text-base font-medium ${
+                    isActive ? "text-[#22D3EE]" : "text-white/70"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
               {!user ? (
                 <div className="grid grid-cols-2 gap-3">
